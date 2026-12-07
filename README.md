@@ -4,7 +4,7 @@ Hasta portalı geliştirmek için Claude Code skill'leri. İçerik Türkçe ve K
 
 | Skill | Ne yapar |
 |---|---|
-| `hasta-portali` | Orkestratör. İşin türüne göre (yeni özellik, hata, inceleme) doğru skill zincirini sırayla yürütür. |
+| `hasta-portali` | Orkestratör. İşin türüne göre (yeni özellik, hata, inceleme) doğru skill zincirini sırayla yürütür. UI işlerinde kod yazmadan önce mockup gösterir ve onay bekler. |
 | `kvkk-saglik-verisi` | Sağlık verisi kuralları: veri sınıflandırması, IDOR / rol matrisi, audit log, şifreleme, maskeleme, rıza ve hasta hakları, kontrol listesi. |
 
 ## Kurulum

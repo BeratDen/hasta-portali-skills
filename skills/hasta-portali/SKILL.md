@@ -23,11 +23,19 @@ Bu skill bir **orkestratördür**: işi kendisi yapmaz, doğru skill'leri doğru
 ## Akış A — Yeni özellik
 
 1. `superpowers:brainstorming`: gereksinim, roller (hasta/doktor/sekreter/admin), hangi veri sınıfına dokunulduğu. Veri sınıfı ve rol matrisi netleşmeden plana geçme.
-2. Mimari değişiklik varsa `archify` ile ERD / veri akışı diyagramı. Özel nitelikli verinin nereden nereye aktığı görünür olsun.
-3. `superpowers:writing-plans`: plan. Her görevde "yetkisiz erişim testi" ve "audit log" maddesi bulunsun.
-4. Ayrı dal gerekiyorsa `superpowers:using-git-worktrees`.
-5. Uygulama: `superpowers:subagent-driven-development`. Her görev içinde `superpowers:test-driven-development` uygulanır. Önce başka hastanın verisine erişim testleri yazılır.
-6. UI işi varsa `frontend-design:frontend-design`. Erişilebilirlik zorunlu: büyük dokunma alanı, yüksek kontrast, ekran okuyucu etiketleri, yaşlı kullanıcı. Grafik varsa (tahlil trendi) `dataviz`.
+2. **Tasarım onayı (UI içeren her işte zorunlu kapı):**
+   - `frontend-design:frontend-design` ile kod yazmadan önce mockup hazırla. Grafik varsa (tahlil trendi) `dataviz` kurallarını uygula.
+   - Mockup tek, bağımsız bir HTML dosyası olur. Dosyayı scratchpad'e yaz ve tarayıcıda aç. Kullanıcı link isterse artifact olarak yayınla.
+   - Mockup'ta **sentetik veri** kullan, gerçek hasta verisi kullanma.
+   - Kullanıcı aksini söylemedikçe 2-3 alternatif sun ve her birinin farkını tek cümleyle yaz.
+   - Mockup ilgili rollerin görünümünü (ör. hasta ve doktor) ve boş / hata / yükleniyor durumlarını gösterir.
+   - Erişilebilirlik zorunlu: büyük dokunma alanı, yüksek kontrast, ekran okuyucu etiketleri, yaşlı kullanıcı.
+   - Sonra **dur** ve kullanıcıya sor: "Hangi tasarımla devam edelim, değiştirilecek bir şey var mı?" Açık onay gelene kadar plan yazma ve kod yazma. Revizyon isteğinde mockup'ı güncelle ve tekrar sor.
+   - Onaylanan mockup'ın yolunu plana referans olarak ekle.
+3. Mimari değişiklik varsa `archify` ile ERD / veri akışı diyagramı. Özel nitelikli verinin nereden nereye aktığı görünür olsun.
+4. `superpowers:writing-plans`: plan. Her görevde "yetkisiz erişim testi" ve "audit log" maddesi bulunsun.
+5. Ayrı dal gerekiyorsa `superpowers:using-git-worktrees`.
+6. Uygulama: `superpowers:subagent-driven-development`. Her görev içinde `superpowers:test-driven-development` uygulanır. Önce başka hastanın verisine erişim testleri yazılır. UI, onaylanan mockup'a sadık kalır. Sapma gerekirse önce kullanıcıya sor.
 7. Akış D (kapanış).
 
 ## Akış B — Hata
